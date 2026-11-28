@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PR 2481: an NPC remembers what the player told it</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 16px;line-height:1.5}video,img{max-width:100%}code{background:#eee;padding:0 3px}</style></head>
+<body>
+<h1>An NPC remembers what the player told it (issue 2196)</h1>
+<p><strong>What this is:</strong> the Rundale iPhone app in the iOS Simulator (iPhone 17 Pro, Debug build of this branch), with the scripted <em>mock</em> Endpoint, so the replies are fixed. It is not live gameplay and not a physical iPhone. The live Endpoint run is separate and described in the PR body (macOS terminal host against limerick-prod).</p>
+<img src="memory.gif" alt="Simulator recording of the memory proof" width="270">
+<video src="memory.mp4" controls muted playsinline width="270"></video>
+<h2>What it shows, in order</h2>
+<ol>
+<li>At Connolly Cottage, <code>/debug memory Micheal</code>: "Told by the player: (nothing)".</li>
+<li>The player says "my name is Sean and I am looking for work with cattle."</li>
+<li><code>/debug memory Micheal</code> again: <code>name: Sean</code> and <code>fact: I am looking for work with cattle.</code> are held as state.</li>
+<li>The app is closed and relaunched; <code>/debug memory Micheal</code> still lists the name and the fact.</li>
+</ol>
+<p>Not shown here: the dialogue Endpoint input that carries the fact as <code>thisMoment.theStranger</code>, and Róisín not being told. The P6-01 test (<code>tests::living_world::memory</code>) asserts both against the engine.</p>
+</body></html>
