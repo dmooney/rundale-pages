@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence: Peig and the heavy rain (#2198)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+video{width:100%;max-width:360px;display:block;margin:1rem 0;border:1px solid #ccc}
+code{background:#f0ece4;padding:0 .25em}
+</style>
+</head>
+<body>
+<h1>Living-world proof: heavy rain keeps Peig at the Letter Office</h1>
+<p><strong>iOS Simulator (iPhone 17 Pro), not a physical iPhone.</strong> Real Rundale app and shared Rust engine through the C boundary, debug build of the PR branch. Inference was answered by the app's mock Endpoint transport (<code>--ui-tests --phase3 --phase3-mock</code>), so the one spoken reply is canned, not live model output; the weather, schedule movement, <code>/people</code> and save/resume are the real engine. The weather is set with the engine's own <code>/weather</code> command, now accepted on the phone like <code>/debug</code> (not advertised, no UI). The clock was held with <code>/pause</code> and advanced with <code>/wait</code>. The recording starts after a few seconds of typing mistakes were trimmed off; a few later frames show a stale composer line the app clears a moment after a turn.</p>
+<video controls playsinline src="demo.mp4"></video>
+<p><img src="demo.gif" alt="Recording (3x speed)" width="240"> (the GIF runs at 3x speed)</p>
+<h2>What the recording shows (game time)</h2>
+<ol>
+<li>New game in the village, <code>/pause</code>, <code>/weather heavy rain</code> (header turns Heavy Rain). <code>/debug clock</code>: 07:02, 20 March 1820, weather Heavy Rain. Peig's authored 07:00 walk to the village has not happened (a new game starts after 07:00, so "before 07:00 at the Letter Office" cannot be shown; the evidence is that she never arrives).</li>
+<li><code>/wait 58</code> to 08:00, still Heavy Rain. <code>/people</code>: "No one else is here."</li>
+<li>App terminated and relaunched mid-rain: header still Heavy Rain, clock still 08:00, <code>/people</code> still empty.</li>
+<li><code>go to the Letter Office</code>: "A sharp-eyed woman with a satchel of letters is here." <code>/people</code> lists her (Letter-office keeper). She answers (canned mock reply).</li>
+<li>Back to the village, <code>/wait 1367</code> to 06:53 the next day (21 March): header Dawn, still Heavy Rain (nothing in the engine cleared it).</li>
+<li><code>/weather clear</code>, <code>/wait 67</code> to 08:00: <code>/people</code> is still empty, because Peig left the Letter Office on that tick and is on the lane (3 minutes). <code>/wait 5</code> to 08:05: <code>/people</code> lists her in Kilteevan Village. Clear weather keeps the 07:00 walk.</li>
+</ol>
+<p>The same checks run as an automated case against the shipped world in <code>limerick-mobile-ffi</code> (<code>tests::living_world::weather</code>), twice per run on new games, with a relaunch in each weather and a check that the save kept the weather the rule read.</p>
+</body>
+</html>
