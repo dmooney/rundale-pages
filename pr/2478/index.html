@@ -6,13 +6,13 @@
 <h1>One gossip fact travels Mícheál to Róisín, never to Peig (issue 2197)</h1>
 <p>iOS Simulator (iPhone 17 Pro, iOS 26.4), Debug build of this branch with the real embedded Rust engine, talking to the live <code>limerick-prod</code> Endpoints (Gemini Flash Lite). Not a physical iPhone. A scripted XCUITest run, paced with holds for reading.</p>
 <ol>
-<li>New game, about 07:20 in the village. <code>/debug gossip</code>: one item, the cattle buyer, source Mícheál (NPC 2), known by 1. Róisín: 0 items. Peig: 0 items.</li>
-<li>The player stays in the village. <code>/wait 60</code> to 08:20, then <code>/debug gossip Róisín</code>: 1 item, the fact, undistorted. The fact reached her from Mícheál while the player was away.</li>
-<li><code>/debug clock</code> shows 08:29. <code>/debug gossip Peig</code>: still 0 items.</li>
+<li>New game, about 07:22 in the village. <code>/debug gossip</code>: one item, the cattle buyer, source Mícheál (NPC 2), known by 1. Róisín: 0 items. Peig: 0 items.</li>
+<li>The player stays in the village. <code>/wait 60</code> to 08:22, then <code>/debug gossip Róisín</code>: 1 item, the fact, undistorted. The fact reached her from Mícheál while the player was away.</li>
+<li><code>/debug clock</code> shows 08:31. <code>/debug gossip Peig</code>: still 0 items.</li>
 <li>Save/resume: the app is closed and reopened (no reset). Róisín still holds the fact; Peig still does not.</li>
-<li>The player walks to Connolly Cottage and asks "Róisín, any news from the village road?" Her live reply mentions the cattle buyer paying good silver for yearlings.</li>
+<li>The player walks to Connolly Cottage and asks "Róisín, any news from the village road?" Her live reply mentions the cattle buyer paying good money for yearlings.</li>
 </ol>
 <video controls src="demo.mp4"></video>
 <p><img src="demo.gif" alt="recording" width="270"></p>
-<p>The debug commands show saved state; the reply in step 5 is live model output from the Endpoint, given the fact in her dialogue input. Another live run on the same build had her answer without mentioning the buyer, so the reply is a model choice; the deterministic cargo case checks that the fact is in her input.</p>
+<p>The debug commands show saved state; the reply in step 5 is live model output from the Endpoint, given the fact in her dialogue input. An earlier live run on a previous build of this change had her answer without mentioning the buyer, so whether the reply uses it is a model choice; the deterministic cargo case checks that the fact is in her input.</p>
 </body></html>
