@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task proof: Róisín's message to Peig (#2308)</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 16px}video,img{max-width:100%;height:auto}code{background:#eee;padding:0 3px}</style></head>
+<body>
+<h1>Task proof: Róisín's message to Peig</h1>
+<p><b>iOS Simulator (iPhone 17 Pro, iOS 26.5) against the live <code>limerick-prod</code> Endpoints</b> (<code>rundale-intent</code> v1 with the new <code>task</code> question, then <code>rundale-dialogue</code> v1). Not a physical iPhone. Recorded from <code>RundaleLiveEndpointUITests.test10LiveTheTaskIsOfferedTakenOnDeliveredAndVerified</code>, paced with 4 second holds; the test passed (350 s).</p>
+<img src="task.gif" alt="Recording preview">
+<video controls src="task.mp4" width="360"></video>
+<h2>What the run shows, in order</h2>
+<ol>
+<li>Day 1, Connolly Cottage: <code>/debug tasks</code> shows no tasks.</li>
+<li>"Róisín, is there anything I can do for you?" The intent answers <code>request</code>; <code>/debug tasks</code> shows <code>[offered]</code> at about 07:18 and Róisín's view: "You are asking the stranger to tell Peig Hannigan ...". Peig and Mícheál: nothing.</li>
+<li>"Aye, Róisín, I will tell her for you." The intent answers <code>accept</code>; <code>[assigned]</code>, outcome Tue 21 Mar 08:00; Róisín: "The stranger agreed to ...".</li>
+<li>The app is terminated and relaunched; <code>/debug tasks</code> still shows <code>[assigned]</code>.</li>
+<li>At the Letter Office, with Peig present, the player gives her Róisín's message. The intent answers <code>deliver</code>; <code>[delivered]</code>; Peig now knows "The stranger told you Róisín Connolly asks you to hold ...".</li>
+<li>Back at the cottage: "I told Peig, it's done." <code>report_done</code>; the task stays <code>[delivered]</code> with "player claimed done"; Róisín knows only that the stranger says it is done and she has no way yet to know.</li>
+<li><code>/wait</code> to the next morning: the letter arrives at 08:00; <code>[completed]</code>, verified; Róisín: "Peig held the letter as you asked; the stranger kept their word.". (Peig's "A letter came for the Connollys; you're holding it for Róisín." is asserted in the deterministic case, not visited in this live run.)</li>
+</ol>
+<h2>Where the live model did not do what was hoped</h2>
+<ul>
+<li>Róisín's last reply (to "any word from the Letter Office?") does not use what she knows. She narrates Peig's counter as if she had seen it. Her dialogue input carried the correct sentence (shown by <code>/debug tasks</code>); the reply is a grounding defect of the dialogue model, not a state error, and no guard rewrites it by design.</li>
+<li>The first live eval of the <code>task</code> question missed the delivery line phrased "Róisín asks you to ..." (confidence 0.66 to 0.76, below the 0.80 threshold); its criteria were reworded and the labelled cases then scored 95/95 over five runs.</li>
+<li>The lie, quit, expiry and decline variants are proved deterministically (scripted intent answers at the Endpoint boundary in the P6-06 cases), not recorded live.</li>
+</ul>
+</body></html>
